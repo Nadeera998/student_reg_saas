@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard - Student Portal{% endblock %}
+{% block content %}
+  <div class="card">
+    <div class="card-header">
+      <h2>📊 Student Dashboard</h2>
+    </div>
+    {% if student %}
+      <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 2rem; border-radius: 12px; color: white; margin-bottom: 2rem;">
+        <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">Welcome, {{ student.full_name }}! 👋</h3>
+        <p style="opacity: 0.9;">Here's your profile information</p>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+        <div style="background: var(--gray-100); padding: 1.5rem; border-radius: 12px; border-left: 4px solid var(--primary-color);">
+          <div style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">Student ID</div>
+          <div style="font-size: 1.25rem; font-weight: 700; color: var(--primary-color);">{{ student.student_id }}</div>
+        </div>
+        
+        <div style="background: var(--gray-100); padding: 1.5rem; border-radius: 12px; border-left: 4px solid var(--secondary-color);">
+          <div style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">Full Name</div>
+          <div style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary);">{{ student.full_name }}</div>
+        </div>
+        
+        <div style="background: var(--gray-100); padding: 1.5rem; border-radius: 12px; border-left: 4px solid var(--success-color);">
+          <div style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">Email</div>
+          <div style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary);">{{ student.email }}</div>
+        </div>
+        
+        <div style="background: var(--gray-100); padding: 1.5rem; border-radius: 12px; border-left: 4px solid var(--warning-color);">
+          <div style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">Course</div>
+          <div style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary);">{{ student.course or 'Not specified' }}</div>
+        </div>
+        
+        <div style="background: var(--gray-100); padding: 1.5rem; border-radius: 12px; border-left: 4px solid var(--info-color);">
+          <div style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">Year</div>
+          <div style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary);">{{ student.year or 'Not specified' }}</div>
+        </div>
+      </div>
+    {% else %}
+      <div style="text-align: center; padding: 3rem;">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">📝</div>
+        <h3 style="margin-bottom: 1rem; color: var(--text-primary);">No Profile Found</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">Create your student profile to get started</p>
+        <a href="{{ url_for('student_profile_new') }}" class="btn btn-primary">Create Profile</a>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

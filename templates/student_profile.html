@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Your Profile - Student Portal{% endblock %}
+{% block content %}
+  <div class="card">
+    <div class="card-header">
+      <h2>👤 Your Profile</h2>
+    </div>
+    {% if student %}
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+        <div style="background: var(--gray-100); padding: 1.5rem; border-radius: 12px;">
+          <div style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">🆔 Student ID</div>
+          <div style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary);">{{ student.student_id }}</div>
+        </div>
+        
+        <div style="background: var(--gray-100); padding: 1.5rem; border-radius: 12px;">
+          <div style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">👤 Full Name</div>
+          <div style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary);">{{ student.full_name }}</div>
+        </div>
+        
+        <div style="background: var(--gray-100); padding: 1.5rem; border-radius: 12px;">
+          <div style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">📧 Email</div>
+          <div style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary);">{{ student.email }}</div>
+        </div>
+        
+        <div style="background: var(--gray-100); padding: 1.5rem; border-radius: 12px;">
+          <div style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">📚 Course</div>
+          <div style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary);">{{ student.course or 'Not specified' }}</div>
+        </div>
+        
+        <div style="background: var(--gray-100); padding: 1.5rem; border-radius: 12px;">
+          <div style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 0.5rem;">📅 Year</div>
+          <div style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary);">{{ student.year or 'Not specified' }}</div>
+        </div>
+      </div>
+    {% else %}
+      <div style="text-align: center; padding: 3rem;">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">🚫</div>
+        <h3 style="margin-bottom: 1rem; color: var(--text-primary);">No Profile Found</h3>
+        <p style="color: var(--text-secondary);">You don't have a profile yet.</p>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

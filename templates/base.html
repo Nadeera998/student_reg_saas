@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Student SaaS{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <nav>
+    <div class="nav-content">
+      <div class="nav-brand">🎓 Student Portal</div>
+      <div class="nav-links">
+        {% if current_user.is_authenticated %}
+          <span class="user-info">
+            {{ current_user.username }}
+            <span class="user-role">{{ current_user.role }}</span>
+          </span>
+          {% if current_user.role == 'admin' %}
+            <a href="{{ url_for('admin_dashboard') }}">📊 Dashboard</a>
+            <a href="{{ url_for('students_list') }}">👥 Students</a>
+          {% else %}
+            <a href="{{ url_for('student_dashboard') }}">📊 Dashboard</a>
+          {% endif %}
+          <a href="{{ url_for('logout') }}">🚪 Logout</a>
+        {% else %}
+          <a href="{{ url_for('login') }}">🔐 Login</a>
+          <a href="{{ url_for('register') }}">📝 Register</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+  
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-container">
+        {% for category, msg in messages %}
+          <div class="flash {{ category }}">
+            {% if category == 'success' %}✅{% elif category == 'danger' %}❌{% elif category == 'info' %}ℹ️{% else %}⚠️{% endif %}
+            {{ msg }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+  
+  <div class="container">
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

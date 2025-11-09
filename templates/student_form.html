@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} Student - Student Portal{% endblock %}
+{% block content %}
+  <div class="card">
+    <div class="card-header">
+      <h2>{% if action == 'New' %}➕{% else %}✏️{% endif %} {{ action }} Student</h2>
+    </div>
+    <form method="post">
+      {{ form.hidden_tag() }}
+      <div class="form-group">
+        {{ form.student_id.label }}
+        {{ form.student_id(class="form-control", placeholder="e.g., STU12345") }}
+      </div>
+      <div class="form-group">
+        {{ form.full_name.label }}
+        {{ form.full_name(class="form-control", placeholder="Enter full name") }}
+      </div>
+      <div class="form-group">
+        {{ form.email.label }}
+        {{ form.email(class="form-control", placeholder="student@example.com") }}
+      </div>
+      <div class="form-group">
+        {{ form.course.label }}
+        {{ form.course(class="form-control", placeholder="e.g., Computer Science") }}
+      </div>
+      <div class="form-group">
+        {{ form.year.label }}
+        {{ form.year(class="form-control", placeholder="e.g., Year 1, 2024") }}
+      </div>
+      <div class="form-group d-flex gap-2">
+        {{ form.submit(class="btn btn-primary") }}
+        <a href="{{ url_for('students_list') }}" class="btn btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

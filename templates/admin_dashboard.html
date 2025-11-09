@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - Student Portal{% endblock %}
+{% block content %}
+  <div class="card">
+    <div class="card-header">
+      <h2>📊 Admin Dashboard</h2>
+    </div>
+    <p style="color: var(--text-secondary); margin-bottom: 2rem;">Welcome, Administrator! Manage your student records from here.</p>
+    
+    <div class="dashboard-grid">
+      <a href="{{ url_for('students_list') }}" class="dashboard-card">
+        <div class="dashboard-icon">👥</div>
+        <h3>Manage Students</h3>
+        <p>View, edit, and delete student records</p>
+      </a>
+      
+      <a href="{{ url_for('new_student') }}" class="dashboard-card">
+        <div class="dashboard-icon">➕</div>
+        <h3>Add New Student</h3>
+        <p>Register a new student in the system</p>
+      </a>
+    </div>
+  </div>
+{% endblock %}
